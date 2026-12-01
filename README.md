@@ -14,6 +14,3 @@ ollama pull qwen3.5:2b
 python -m app.main
 ```
 
-Make sure the Ollama service is running. The example request is in `app/main.py`; `python app.py` also starts it from the project root.
-
-For the experimental audio modules, install `pip install -r requirements-audio.txt`. Recording requires a working microphone and PortAudio. Speech recognition downloads the configured Whisper model on first use; the audio modules are not yet connected to the main application.
