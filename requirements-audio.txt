@@ -1,0 +1,7 @@
+-r requirements.txt
+sounddevice
+soundfile
+torch
+transformers
+accelerate
+safetensors
