@@ -1,5 +1,6 @@
 from pathlib import Path
 
+import soundfile as sf
 import torch
 from transformers import AutoModelForSpeechSeq2Seq, AutoProcessor, pipeline
 
@@ -30,4 +31,11 @@ def model_speech_to_text(audio_path: Path, model_id: str = "openai/whisper-large
         torch_dtype=torch_dtype,
         device=device,
     )
-    return transcriber(str(audio_path), generate_kwargs={"language": "thai"})
+    audio, sample_rate = sf.read(audio_path, dtype="float32")
+    if audio.ndim == 2:
+        audio = audio.mean(axis=1)
+    if sample_rate != processor.feature_extractor.sampling_rate:
+        raise ValueError(
+            f"Expected {processor.feature_extractor.sampling_rate} Hz audio, got {sample_rate} Hz"
+        )
+    return transcriber(audio, generate_kwargs={"language": "thai"})
