@@ -1,6 +1,6 @@
 # Policy as Code
 
-A prototype that turns a natural-language request into a structured robot task plan using a local Ollama model. The QA and execution stages are not implemented yet; generated plans should be reviewed before use.
+A prototype that turns a natural-language request into Python code using a local Ollama model. The QA and execution stages are not implemented yet; generated code should be reviewed before use.
 
 ## Setup
 
